@@ -1,0 +1,23 @@
+
+from pydantic import BaseModel, Field
+
+
+class ChatRequest(BaseModel):
+    question: str = Field(
+        min_length=1,
+        max_length=2000
+    )
+
+
+class SourceReference(BaseModel):
+    source: str
+    page: int
+    section: str
+    snippet: str = ""
+
+
+class ChatResponse(BaseModel):
+    answer: str
+    sources: list[SourceReference] = Field(
+        default_factory=list
+    )
